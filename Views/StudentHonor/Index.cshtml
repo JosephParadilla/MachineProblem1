@@ -1,0 +1,26 @@
+﻿@model Paradilla_MachineProblem1.Models.StudentHonor
+
+<h2>Student Honors Entry</h2>
+
+<form asp-action="Index" method="post">
+    <input type="number" name="Id" placeholder="Enter ID" required /><br />
+    <input type="text" name="Name" placeholder="Enter Name" required /><br />
+    <input type="number" name="Grade" placeholder="Enter Grade" required /><br />
+    <select name="Honor">
+        <option value="Summa Cum Laude">Summa Cum Laude</option>
+        <option value="Magna Cum Laude">Magna Cum Laude</option>
+        <option value="Cum Laude">Cum Laude</option>
+    </select><br />
+    <button type="submit">Submit Honors</button>
+</form>
+
+<hr />
+
+@if (Model != null)
+{
+    <h3>Honor Student Details:</h3>
+    <p>ID: @Model.GetId()</p>
+    <p>Name: @Model.GetName()</p>
+    <p>Grade: @Model.GetGrade()</p>
+    <p>Honor: @Model.GetHonor()</p>
+}

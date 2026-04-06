@@ -1,0 +1,22 @@
+﻿@model Paradilla_MachineProblem1.Models.StudentProfile
+
+<h2>Student Profile Entry</h2>
+
+<form asp-action="Index" method="post">
+    <input type="number" name="Id" placeholder="Enter ID" required /><br />
+    <input type="text" name="Name" placeholder="Enter Name" required /><br />
+    <input type="text" name="Course" placeholder="Enter Course" required /><br />
+    <input type="number" name="Grade" min="75" max="99" placeholder="Grade (75-99)" required /><br />
+    <button type="submit">Submit Profile</button>
+</form>
+
+<hr />
+
+@if (Model != null)
+{
+    <h3>Submitted Student Data:</h3>
+    <p>ID: @Model.GetId()</p>
+    <p>Name: @Model.GetName()</p>
+    <p>Course: @Model.GetCourse()</p>
+    <p>Grade: @Model.GetGrade()</p>
+}
